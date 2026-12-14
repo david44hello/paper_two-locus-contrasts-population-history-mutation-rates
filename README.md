@@ -1,21 +1,18 @@
-# Two-Locus Contrasts Uniquely Identify Population History and Time-Varying Mutation Rates
+# Nonparametric two-locus identifiability, gauge-invariant clock recovery, exact-ARG separation from pairwise SMC and single-locus moments, and sharp minimax stability
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional `TwoLocusContrasts` proof modules. Lean proves all six unconditional pure-Mathlib mathematical pillars of [*Two-Locus Contrasts Uniquely Identify Population History and Time-Varying Mutation Rates*](https://doi.org/10.5281/zenodo.25174904) (also posted at [Hexagon `2612.01928`](https://hexagonmath.org/2612.01928)): global nonparametric two-diploid causal identifiability and Laplace uniqueness (Theorem 1.1), six-field gauge-invariant causal uniqueness and `C⁰` derivative-free constant-clock recovery (Theorem 1.2), single-diploid exact-ARG speed-2 jump and speed-1 derivative kink recovery (Theorem 1.3), pairwise SMC conserved-orbit ambiguity versus exact Kingman-ARG `6/5` first-variation separation (Theorem 1.4), all-`n` single-locus first- and second-moment invariance versus `12 ε γ` exact-ARG separation (Theorem 1.5), and complex rational-tail Gershgorin stability, 6th-power Jackson kernel bounds, minimax upper-bound rate balancing, and disjoint `C^s` constant-tail bump separation (Theorem 1.6 and Lemmas 7.1–7.2).
 
-**Preprint links:**
-- Zenodo DOI (all versions): https://doi.org/10.5281/zenodo.25174904 (v1.05: https://doi.org/10.5281/zenodo.25174905)
-- Hexagon: https://hexagonmath.org/2612.01928 (`hexagon:2612.01928`)
+| Pillar | Verified result |
+|---|---|
+| Two-diploid causal identifiability (Thm 1.1) | Proves Laplace uniqueness on arithmetic grids and open intervals and global uniqueness of continuous positive coalescence rates `a(t)` from the 4-carrier inward-characteristic transport system (`B`, speeds `(0, 1, 2)`, boundary traces `w₀ = w₁ = 0`, `2 w₂ = a m²`, mean ODE `m' = (a + δ) m - κ`). |
+| Variable-clock gauge elimination & `C⁰` recovery (Thm 1.2) | Proves six-field `(U, J)` `δ`-free causal uniqueness of `a(t)` on `[0, T]` and exact `C⁰` derivative-free integral limit Eq. (3.7) uniquely recovering an unknown constant mutation clock `κ > 0`. |
+| Single-diploid jump & derivative kink (Thm 1.3) | Proves exact speed-2 jump `[F]_{2τ}` and speed-1 first-iterate derivative kink `[G']_τ` across a rate discontinuity `a_- → a_+`, whose ratio recovers `a_+` clock-invariantly. |
+| Pairwise SMC orbit vs. exact-ARG `6/5` separation (Thm 1.4) | Constructs the smooth globally bounded Lotka–Volterra conserved-orbit family `(X_c, v_c)` (`c > 0`) collapsing pairwise SMC onto `(m_c(0) = 1, (2r + 1)⁻¹)` while proving exact Kingman-ARG first-variation slope `∂_c H_c'(0⁺) = 6/5` at `c = 1`, separating all `c ≠ 1` near `1`. |
+| All-`n` single-locus invariance vs. exact-ARG `12 ε γ` (Thm 1.5) | Constructs smooth strictly decreasing bounded histories `F_+, F_- ∈ C^∞([0, ∞))` matching all single-locus first moments `L[F](b_j)` (`j ≥ 2`) and ordered second moments `I_{i,j}[F]` (`i ≥ j ≥ 2`) across every sample size `n ≥ 2`, while separated by `J(F_-) - J(F_+) ≥ 12 ε γ > 0` on the exact-ARG curve. |
+| Minimax stability & lower-bound geometry (Thm 1.6, Lems. 7.1–7.2) | Proves complex rational-tail Gershgorin lower bound `a_min³ / 4` on `Re(r) ≥ -a_min / 4`, two-sided 6th-power Jackson kernel bounds `c_lo m⁴` and `C_hi m³`, exact minimax rate balancing `O(max{M⁻ˢ, (log L / L)ˢ})`, and disjoint `C^s` constant-tail bump families with `2 c_b q⁻ˢ` antipodal separation. |
 
-## Abstract
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-Inferring effective population size N_e(t) from genetic variation is a central inverse problem obstructed at a single locus by Myers, Fefferman, and Patterson (2008). For neutral panmictic coalescent dynamics with bounded positive rate a(t) = 1/(2 N_e(t)) in known recombination units—under linear and symmetric two-state mutation—we prove six theorems. A triangular transform diagonalizes recombination into speeds {0, 1, 2}, giving causal transport that recovers any continuous a(t) from two unphased diploids on any open interval and jointly identifies a in C^1_b and continuous mutation clocks kappa(t) via gauge elimination. One diploid under the exact ancestral recombination graph identifies piecewise-constant histories and unknown constant clocks, separating a periodic ambiguity of McVean and Cardin's (2005) original pairwise sequentially Markov coalescent at slope 6/5. Conversely, smooth monotone histories match all single-locus first and second moments across n >= 2 yet separate on one pair, while C^s constant-tail recovery on M-point epsilon-noisy grids has uniform minimax risk Theta(max{M^-s, (log L / L)^s}) (L = log(1/epsilon)).
+The sole comparison covers `TwoLocusContrastsTarget.two_locus_contrasts_core_theorems` (Theorems 1.1–1.6 and Lemmas 7.1–7.2 of the [public `v1.05` preprint commit `f1939fe7`](https://github.com/david44hello/paper_two-locus-contrasts-population-history-mutation-rates/tree/f1939fe7c10de5a2d4f8747a9b0bca99837e5830); sole parent `main` `f1939fe7c10de5a2d4f8747a9b0bca99837e5830`). Stochastic Kingman ARG derivation, full `S²` spherical-harmonic commutation, and general-dimension Borsuk–Ulam remain outside it. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its 13 unconditional component declarations in `TwoLocusContrasts`.
 
-## Files (`v1.05`)
-
-- `P_S021A_v1.05.pdf` — First-version manuscript (24 pages, 4 figures; MD5 `0337cee44d3bc8ccd00055adb07116a4`).
-- `P_S021A_v1.05.tex` — Complete standalone LaTeX source (paired with `fig1_before_after.pdf`, `fig2_smc_vs_arg.pdf`, `fig3_minimax_scaling.pdf` for clean compilation).
-- `two-locus-coalescent-replay-v3.tar.gz` — Standalone companion numerical & stochastic verification archive (50/50 automated checks passing; MD5 `830d71e7c3bbeb052b691b090c25b82f`, SHA-256 `9910c5665b52a54e30f8eff22eb68c0c440afa85fa73d18a9f4e5c213c86abb7`).
-
-## Rights
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

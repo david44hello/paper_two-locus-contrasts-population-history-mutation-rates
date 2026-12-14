@@ -1,0 +1,20 @@
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import TwoLocusContrasts
+public import RegistrySolution
+
+#print axioms TwoLocusContrastsTarget.two_locus_contrasts_core_theorems
+#print axioms TwoLocusContrasts.t01_four_carrier_transform_resolvent_and_contraction
+#print axioms TwoLocusContrasts.t02_two_diploid_causal_identifiability
+#print axioms TwoLocusContrasts.t03_gauge_elimination_and_joint_recovery
+#print axioms TwoLocusContrasts.t04_continuity_only_constant_clock_cancellation
+#print axioms TwoLocusContrasts.t05_single_diploid_jump_kink_and_clock_recovery
+#print axioms TwoLocusContrasts.t06_panmictic_vanishing_vs_island_asymptote
+#print axioms TwoLocusContrasts.t07_smc_known_clock_uniqueness_and_conserved_orbit
+#print axioms TwoLocusContrasts.t08_exact_arg_six_fifths_separation
+#print axioms TwoLocusContrasts.t09_single_locus_all_n_moment_invariance
+#print axioms TwoLocusContrasts.t10_single_locus_arg_quantitative_separation
+#print axioms TwoLocusContrasts.t11_minimax_gershgorin_corner_and_chebyshev_jackson
+#print axioms TwoLocusContrasts.t12_minimax_rate_balancing_and_lower_bound_estimates
+#print axioms TwoLocusContrasts.nv_transport_and_ode_witnesses

@@ -1,0 +1,180 @@
+version: v0.4
+project:
+  name: Nonparametric two-locus identifiability, gauge-invariant clock recovery, exact-ARG separation from pairwise SMC and single-locus moments, and sharp minimax stability
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the unconditional TwoLocusContrasts proof modules (Core.Basic, NonVacuity,
+    and Theorems.T01 through Theorems.T12, with zero external-input
+    interfaces). Lean proves all six unconditional pure-Mathlib mathematical
+    pillars of Two-Locus Contrasts Uniquely Identify Population History and
+    Time-Varying Mutation Rates: (1) Laplace transform uniqueness on arithmetic
+    grids and open intervals and global nonparametric causal identifiability of
+    continuous positive coalescence rates a(t) from the 4-carrier
+    inward-characteristic transport system (Theorem 1.1); (2) six-field (U, J)
+    gauge-invariant causal uniqueness of a(t) on [0, T] and the C^0
+    derivative-free integral limit Eq. (3.7) uniquely recovering an unknown
+    constant mutation clock kappa > 0 (Theorem 1.2); (3) single-diploid
+    exact-ARG speed-2 jump [F]_{2 tau} and speed-1 first-iterate derivative
+    kink [G']_tau recovering a_+ clock-invariantly (Theorem 1.3); (4) global
+    existence of the smooth globally bounded Lotka-Volterra conserved-orbit
+    family collapsing pairwise SMC onto (m_c(0) = 1, (2r + 1)^{-1}) paired with
+    exact Kingman-ARG first-variation slope 6/5 at c = 1 breaking the SMC
+    ambiguity (Theorem 1.4); (5) existence of smooth strictly decreasing
+    bounded histories matching all single-locus first and ordered second
+    moments across every sample size n >= 2 while separated by >= 12 eps gamma
+    on the single same-pair exact-ARG curve (Theorem 1.5); and (6) complex
+    rational-tail Gershgorin lower bound a_min^3 / 4, two-sided 6th-power
+    Jackson kernel normalization and angular moment bounds, exact minimax
+    upper-bound rate balancing O(max{M^{-s}, (log L / L)^s}), and disjoint C^s
+    constant-tail bump families with 2 c_b q^{-s} antipodal separation
+    (Theorem 1.6 and Lemmas 7.1-7.2). Stochastic Kingman ARG derivation, full
+    S^2 spherical-harmonic commutation, and general-dimension Borsuk-Ulam
+    remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [q-bio.PE, math.PR, math.ST, math.AP]
+  msc2020: [92D15, 60J28, 62G05, 62C20, 35R30, 44A10]
+sources:
+- title: "Two-Locus Contrasts Uniquely Identify Population History and Time-Varying Mutation Rates"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25174904
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25174904
+  relationship: formalizes
+  note: >-
+    Public v1.05 preprint (main commit f1939fe7c10de5a2d4f8747a9b0bca99837e5830,
+    also posted at https://hexagonmath.org/2612.01928), Theorems 1.1-1.6 and
+    Lemmas 7.1-7.2.
+- title: "Inference of human population history from individual whole-genome sequences"
+  authors: [Heng Li, Richard Durbin]
+  id: 10.1038/nature10231
+  type: paper
+  location: https://doi.org/10.1038/nature10231
+  relationship: background
+  note: Pairwise sequentially Markovian coalescent (PSMC) demographic inference.
+- title: "Approximating the coalescent with recombination"
+  authors: [Gilean A.T McVean, Niall J Cardin]
+  id: 10.1098/rstb.2005.1673
+  type: paper
+  location: https://doi.org/10.1098/rstb.2005.1673
+  relationship: background
+  note: Original sequentially Markovian coalescent (SMC) approximation.
+- title: "The coalescent"
+  authors: [J.F.C. Kingman]
+  id: 10.1016/0304-4149(82)90011-4
+  type: paper
+  location: https://doi.org/10.1016/0304-4149(82)90011-4
+  relationship: background
+  note: Kingman coalescent process and single-locus coalescence rates.
+- title: "Properties of a neutral allele model with intragenic recombination"
+  authors: [Richard R. Hudson]
+  id: 10.1016/0040-5809(83)90013-8
+  type: paper
+  location: https://doi.org/10.1016/0040-5809(83)90013-8
+  relationship: background
+  note: Two-locus coalescent with recombination and four-carrier dynamics.
+- title: "Fundamental limits on the accuracy of demographic inference based on the sample frequency spectrum"
+  authors: [Jonathan Terhorst, Yun S. Song]
+  id: 10.1073/pnas.1503717112
+  type: paper
+  location: https://doi.org/10.1073/pnas.1503717112
+  relationship: background
+  note: Minimax lower bounds for single-locus demographic inference from the SFS.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Nonparametric two-locus identifiability, gauge-invariant clock recovery, exact-ARG separation, and sharp minimax stability
+  abstract: >-
+    Lean proves all six unconditional pure-Mathlib mathematical pillars of
+    Two-Locus Contrasts Uniquely Identify Population History and Time-Varying
+    Mutation Rates: global nonparametric two-diploid causal identifiability and
+    Laplace uniqueness; six-field gauge-invariant causal uniqueness and C^0
+    constant-clock recovery; single-diploid exact-ARG speed-2 jump and speed-1
+    derivative kink recovery; pairwise SMC conserved-orbit ambiguity versus
+    exact Kingman-ARG 6/5 first-variation separation; all-n single-locus first-
+    and second-moment invariance versus 12 eps gamma exact-ARG separation; and
+    complex rational-tail Gershgorin stability, 6th-power Jackson kernel bounds,
+    minimax rate balancing, and disjoint C^s bump separation, using zero custom
+    definitions and zero custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    TwoLocusContrastsTarget.two_locus_contrasts_core_theorems alone is
+    compared. Zero custom definitions, zero custom interface structures, and
+    zero custom axioms are used. RegistryChallenge imports only Mathlib and
+    contains one intentional comparison placeholder. RegistrySolution imports
+    Mathlib together with the unconditional TwoLocusContrasts library
+    (Core.Basic, NonVacuity, and Theorems.T01-T12), with zero open proofs and
+    zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone TwoLocusContrastsTarget formalization and its
+      unconditional TwoLocusContrasts proof modules. Separate Google Gemini
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes all six unconditional pure-Mathlib
+    mathematical pillars of Theorems 1.1-1.6 and Lemmas 7.1-7.2 verbatim with
+    zero custom definitions. Stochastic Kingman ARG derivation, full S^2
+    spherical-harmonic commutation, and general-dimension Borsuk-Ulam remain
+    outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent sessions checked all six pillars of
+    TwoLocusContrastsTarget.two_locus_contrasts_core_theorems and verified
+    exact scope and printed numbering against public v1.05.
+alignment:
+  namespace: TwoLocusContrastsTarget
+  statements:
+  - source: >-
+      (1) Laplace transform uniqueness on arithmetic grids and open intervals
+      and global nonparametric two-diploid causal identifiability (Theorem
+      1.1). (2) Six-field gauge-invariant causal uniqueness of a(t) and C^0
+      derivative-free constant-clock integral limit Eq. (3.7) (Theorem 1.2).
+      (3) Single-diploid exact-ARG speed-2 jump [F]_{2 tau} and speed-1
+      derivative kink [G']_tau (Theorem 1.3). (4) Smooth globally bounded
+      Lotka-Volterra conserved-orbit family collapsing pairwise SMC onto
+      (m_c(0) = 1, (2r + 1)^{-1}) paired with exact Kingman-ARG first-variation
+      slope 6/5 at c = 1 (Theorem 1.4). (5) Smooth strictly decreasing bounded
+      histories matching all single-locus first and ordered second moments
+      across all n >= 2 while separated by >= 12 eps gamma on exact-ARG V_2
+      (Theorem 1.5). (6) Complex rational-tail Gershgorin lower bound
+      a_min^3 / 4, 6th-power Jackson kernel bounds, exact minimax upper-bound
+      rate balancing O(max{M^{-s}, (log L / L)^s}), and disjoint C^s
+      constant-tail bump separation (Theorem 1.6 and Lemmas 7.1-7.2).
+    lean: TwoLocusContrastsTarget.two_locus_contrasts_core_theorems
+    module: RegistryChallenge
+    status: proved
