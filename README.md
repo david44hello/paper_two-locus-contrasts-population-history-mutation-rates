@@ -3,8 +3,8 @@
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
 **Preprint links:**
-- Zenodo DOI (all versions): *(updating immediately upon Zenodo publication)*
-- Hexagon: *(updating immediately upon Hexagon publication)*
+- Zenodo DOI (all versions): https://doi.org/10.5281/zenodo.25174904 (v1.05: https://doi.org/10.5281/zenodo.25174905)
+- Hexagon: *(updating immediately upon Hexagon commit)*
 
 ## Abstract
 
@@ -15,8 +15,7 @@ Inferring effective population size N_e(t) from genetic variation is a central i
 - `P_S021A_v1.05.pdf` — First-version manuscript (24 pages, 4 figures; MD5 `0337cee44d3bc8ccd00055adb07116a4`).
 - `P_S021A_v1.05.tex` — Complete standalone LaTeX source (paired with `fig1_before_after.pdf`, `fig2_smc_vs_arg.pdf`, `fig3_minimax_scaling.pdf` for clean compilation).
 - `two-locus-coalescent-replay-v3.tar.gz` — Standalone companion numerical & stochastic verification archive (50/50 automated checks passing; MD5 `830d71e7c3bbeb052b691b090c25b82f`, SHA-256 `9910c5665b52a54e30f8eff22eb68c0c440afa85fa73d18a9f4e5c213c86abb7`).
-- `cover_letter_S021A_v1.02.pdf` — Sample 1-page cover letter (MD5 `92c4722ba091b6803a688ed3a790bcbc`).
 
 ## Rights
 
-All rights reserved. Copyright (C) 2026 Dave Goel.
+All rights reserved.
