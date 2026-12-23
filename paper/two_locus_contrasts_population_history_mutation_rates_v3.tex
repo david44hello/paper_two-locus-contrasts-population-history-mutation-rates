@@ -48,6 +48,8 @@
 \DeclareMathOperator{\RePart}{Re}
 \DeclareMathOperator*{\bigast}{\text{\large$\ast$}}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \title[Two-Locus Identifiability of Population History and Mutation Rates]{Two-Locus Contrasts Uniquely Identify Population History and Time-Varying Mutation Rates}
@@ -61,13 +63,23 @@
 
 \begin{center}
 \vspace{-0.9em}
-{\small First version: December 13, 2026. This version: December 13, 2026.}
+{\small \href{https://doi.org/10.5281/zenodo.25174905}{December 13, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/BGBIA.ZVHLP}{mathpreprints.org/BGBIA.ZVHLP}}
 \vspace{0.35em}
 \end{center}
 
 \begin{abstract}
-Inferring effective population size $N_e(t)$ from genetic variation is a central inverse problem obstructed at a single locus by Myers, Fefferman, and Patterson (2008). For neutral panmictic coalescent dynamics with bounded positive rate $a(t) = 1/(2N_e(t))$ in known recombination units---under linear and symmetric two-state mutation---we prove six theorems. A triangular transform diagonalizes recombination into speeds $\{0,1,2\}$, giving causal transport that recovers any continuous $a(t)$ from two unphased diploids on any open interval and jointly identifies $a \in C^1_b$ and continuous mutation clocks $\kappa(t)$ via gauge elimination. One diploid under the exact ancestral recombination graph identifies piecewise-constant histories and unknown constant clocks, separating a periodic ambiguity of McVean and Cardin's (2005) original pairwise sequentially Markov coalescent at slope $6/5$. Conversely, smooth monotone histories match all single-locus first and second moments across $n \ge 2$ yet separate on one pair, while $C^s$ constant-tail recovery on $M$-point $\varepsilon$-noisy grids has uniform minimax risk $\Theta(\max\{M^{-s}, (\log L/L)^s\})$ ($L = \log(1/\varepsilon)$).
+Inferring effective population size $N_e(t)$ from genetic variation is a central inverse problem obstructed at a single locus by Myers, Fefferman, and Patterson (2008). For neutral panmictic coalescent dynamics with bounded positive rate $a(t) = 1/(2N_e(t))$ in known recombination units---under linear and symmetric two-state mutation---we prove six theorems. A triangular transform diagonalizes recombination into speeds $\{0,1,2\}$, giving causal transport that recovers any continuous $a(t)$ from two unphased diploids on any open interval and jointly identifies $a \in C^1_b$ and continuous mutation clocks $\kappa(t)$ via gauge elimination. One diploid under the exact ancestral recombination graph identifies piecewise-constant histories and unknown constant clocks, separating a periodic ambiguity of McVean and Cardin's (2005) original pairwise sequentially Markov coalescent at slope $6/5$. Conversely, smooth monotone histories match all single-locus first and second moments across $n \ge 2$ yet separate on one pair, while $C^s$ constant-tail recovery on $M$-point $\varepsilon$-noisy grids has uniform minimax risk $\Theta(\max\{M^{-s}, (\log L/L)^s\})$ ($L = \log(1/\varepsilon)$).\footnotemark[2]
 \end{abstract}
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_two-locus-contrasts-population-history-mutation-rates/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-14, 03:52 UTC} --- v1.05: \href{https://doi.org/10.5281/zenodo.25174905}{doi:10.5281/zenodo.25174905} (latest \href{https://doi.org/10.5281/zenodo.25174904}{25174904}) $\cdot$ \href{https://hexagonmath.org/2612.01928}{Hexagon 2612.01928}
+\item \textbf{2026-12-17, 21:23 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25345564}{doi:10.5281/zenodo.25345564}
+\item \textbf{2026-12-23, 14:30 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25568339}{doi:10.5281/zenodo.25568339} $\cdot$ \href{https://github.com/david44hello/paper_two-locus-contrasts-population-history-mutation-rates/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_two-locus-contrasts-population-history-mutation-rates/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 0 of 1 checked statements are proved unconditionally, and 1 (selected analytical components and auxiliary estimates for~Theorems~1.1--1.6 and~Lemmas~7.1--7.2 covering Laplace transform uniqueness and causal coalescence-rate recovery from the four-carrier transport system, variable-clock gauge elimination and constant-clock integral recovery, jumps of the direct term F and kinks of the first iterate G, the Lotka--Volterra conserved-orbit family with exact 6/5 variation derivative, smooth monotone single-locus moment-matching histories with separated argSlope functional, and Gershgorin, Jackson-kernel, minimax rate-balancing, and antipodal bump-family estimates) is proved from three unformalized paper-derived inputs established in~Sections~3.1--3.2 of this paper (the differentiated gauge-transport characteristic equations for J1 and J2 in~(3.3), the cubic remainder bound for G0, and the quadratic remainder bound for F0), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Passage from F and G to the full observed inverse density H in~Section~4, identification of argSlope with the two-locus covariance-curve slope in~Section~6, the stochastic Kingman ancestral recombination graph derivation of the transport and covariance equations, full two-sphere spherical-harmonic commutation, general-dimension Borsuk--Ulam, and the full analytical and stochastic identifiability conclusions of~Theorems~1.1--1.6 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction and Summary of Main Results}\label{sec:intro}
 
@@ -766,7 +778,7 @@ Note that for $n = 2$, knowing all moments of all orders simultaneously already 
 \end{conjecture}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{24}
 \raggedright
